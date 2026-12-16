@@ -2,9 +2,9 @@
 
 Add version history to a Node.js editor. Save several files in one commit, try a change on another branch and read an old version without touching a working directory.
 
-[Palette Studio](demo/server.mjs) is a small example. Each dot on the right is a real Git commit. Pick one to see the colors and files saved at that point. The orange line shows where the `dusk` experiment branched off from `main`.
+[Palette Studio](https://github.com/fi3ld-org/git/blob/main/demo/server.mjs) is a small example. Each dot on the right is a real Git commit. Pick one to see the colors and files saved at that point. The orange line shows where the `dusk` experiment branched off from `main`.
 
-![Palette Studio showing a sunset print and five saved color palettes. The dusk branch diverges from main after the second commit.](docs/preview.png)
+![Palette Studio showing a sunset print and five saved color palettes. The dusk branch diverges from main after the second commit.](https://raw.githubusercontent.com/fi3ld-org/git/main/docs/preview.png)
 
 ## Try it locally
 
@@ -26,14 +26,16 @@ Open [Palette Studio](http://127.0.0.1:4179/).
 
 The demo creates a temporary repository under the system temp directory. Refreshing the tab keeps your commits. Stopping the server with Ctrl+C removes the demo repository. The library itself keeps stores on disk until you remove them.
 
-Prefer a terminal? Run `pnpm build && node examples/recipe.mjs` for [a two-branch example](examples/recipe.mjs) with a stale write.
+Prefer a terminal? Run `pnpm build && node examples/recipe.mjs` for [a two-branch example](https://github.com/fi3ld-org/git/blob/main/examples/recipe.mjs) with a stale write.
 
 ## Use it in your app
 
-From this checkout, run `pnpm pack`. In a sibling Node project, install the resulting archive.
+After installing dependencies in the clone, run `pnpm pack`. In a project next to `git/`, install the archive with either package manager.
 
 ```sh
 pnpm add ../git/fi3ld-org-git-0.1.0.tgz
+# or
+npm install ../git/fi3ld-org-git-0.1.0.tgz
 ```
 
 The package is an ES module with TypeScript declarations. TypeScript projects need the Node types. Use `pnpm add -D @types/node` if they are missing.
@@ -110,7 +112,7 @@ This package adapts FI3LD's local Git operations for app-owned stores. It keeps 
 
 - Run on a trusted Node host. Pick the repository directory yourself. Keep authorization, limits on total storage and backups in the calling application. Only open stores you control.
 - Use ordinary files up to 16 MiB each. Writes inspect the current tree. A read looks up only the requested path. Command output is limited to 32 MiB with a 30-second timeout per process. This design suits small document collections.
-- Branches use ASCII letters, digits, underscores, dots, slashes and hyphens, subject to [validation](src/plumbing.ts). The store uses SHA-1 object IDs. There is no checkout, remote transport, merging, symlink or submodule support.
+- Branches use ASCII letters, digits, underscores, dots, slashes and hyphens, subject to [validation](https://github.com/fi3ld-org/git/blob/main/src/plumbing.ts). The store uses SHA-1 object IDs. There is no checkout, remote transport, merging, symlink or submodule support.
 - Commits preserve previous contents and author details. Removing a file in a later revision does not erase it from history.
 
 ## Verify the example
@@ -123,6 +125,6 @@ pnpm test:browser
 pnpm screenshot
 ```
 
-[Integration tests](tests/store.test.mjs) run against real local Git repositories. The [browser test](tests/browser.mjs) exercises two tabs competing to save, branch creation, old revisions, restoring colors, touch and automated accessibility checks. `pnpm screenshot` runs the same workflow and saves the initial print to `docs/preview.png`.
+[Integration tests](https://github.com/fi3ld-org/git/blob/main/tests/store.test.mjs) run against real local Git repositories. The [browser test](https://github.com/fi3ld-org/git/blob/main/tests/browser.mjs) exercises two tabs competing to save, branch creation, old revisions, restoring colors, touch and automated accessibility checks. `pnpm screenshot` runs the same workflow and saves the initial print to `docs/preview.png`.
 
-[MIT](LICENSE)
+[MIT](https://github.com/fi3ld-org/git/blob/main/LICENSE)
