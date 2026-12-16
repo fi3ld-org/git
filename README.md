@@ -1,5 +1,7 @@
 # Git file history
 
+[![@fi3ld-org/git on npm](https://img.shields.io/npm/v/@fi3ld-org/git)](https://www.npmjs.com/package/@fi3ld-org/git)
+
 Add version history to a Node.js editor. Save several files in one commit, try a change on another branch and read an old version without touching a working directory.
 
 [Palette Studio](https://github.com/fi3ld-org/git/blob/main/demo/server.mjs) is a small example. Each dot on the right represents a commit. Pick one to see the colors and files saved at that point. The orange line shows where the `dusk` experiment branched off from `main`.
