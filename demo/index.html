@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Palette Studio · Git file history</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <symbol id="fork" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="6" cy="5" r="2.5" />
+        <circle cx="6" cy="19" r="2.5" />
+        <circle cx="18" cy="5" r="2.5" />
+        <path d="M6 7.5v9M18 7.5q0 5-6 5t-6 4" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true">
+          <path d="M1 25 19 16l18 9-18 10z" fill="#292445" />
+          <path d="M1 18 19 9l18 9-18 10z" fill="#e58267" />
+          <path d="M1 11 19 2l18 9-18 10z" fill="#ff5438" />
+        </svg>
+        Git <span>/</span> <b>Palette Studio</b>
+      </div>
+      <div class="tools">
+        <label class="picker">
+          <svg width="20" height="20" aria-hidden="true"><use href="#fork" /></svg>
+          <select id="branch" aria-label="Active branch"></select>
+        </label>
+        <button id="new" type="button"><span aria-hidden="true">+</span> New branch</button>
+      </div>
+    </header>
+    <main>
+      <section class="canvas" aria-labelledby="name">
+        <div class="title">
+          <h1 id="name">Sunset Pass</h1>
+          <span id="state" class="tag">Loading…</span>
+        </div>
+        <svg
+          id="print"
+          viewBox="0 0 900 470"
+          role="img"
+          aria-label="Alpine ridges framing a winding river at sunset"
+        >
+          <rect width="900" height="470" fill="var(--sky)" />
+          <circle cx="580" cy="188" r="130" fill="var(--sun)" />
+          <g fill="var(--sky)">
+            <path d="M365 139h186l-65-5h-72zM579 201h270l-80-4H624zM638 109h170l-44-3h-83z" />
+          </g>
+          <path
+            d="m0 150 66 8 52-41 51 24 31 26 70 15 48-38 36 8 72 64 58-19 48 32 41-13 25 6 97-55 23 10 54-39 19 8 56-46 53 24v346H0z"
+            fill="var(--ridge)"
+          />
+          <path
+            d="M0 150l66 8 52-41-22 35-6-4-10 15-9-3-7 6zM318 144l36 8 72 64-35-20-34-31-6 7zM847 100l-56 46 28-14 3 5 6-14z"
+            fill="var(--sky)"
+            opacity=".8"
+          />
+          <path
+            d="M0 64 63 88l54 64 62 10 52 48 61 10 73 43 90 8 32-13 59 12 56-27 53 4 22-36 37-1 48-43 39 15 99-26v324H0Z"
+            fill="var(--middle)"
+          />
+          <path
+            d="M63 88l54 64 62 10 52 48 61 10 73 43-82-32-53-11-8-12-47-21-26-20-43-6zM900 146l-99 26-39-15-48 43-37 1-22 36 42-22 28 1 43-47 34 19 61-28z"
+            fill="var(--ridge)"
+            opacity=".85"
+          />
+          <path
+            d="M0 155 68 198l22 4 48 34 36 9 62 30 55-2 86 37 52 3 65 21 51-9 99 0 109-61 60-10 87-48v264H0Z"
+            fill="var(--ink)"
+          />
+          <path
+            d="M398 281H623C563 285 430 301 452 310C479 322 762 314 721 344C681 373 326 371 560 470H279C75 367 602 355 650 343C706 329 370 337 419 309Q434 297 555 284Z"
+            fill="var(--sky)"
+          />
+          <path
+            d="M490 299h19l-26 2zM492 324h49l109 3H532zM522 362l-145 34c16-16 50-21 145-34"
+            fill="var(--sun)"
+          />
+          <g id="trees" fill="var(--ink)"></g>
+          <g fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round">
+            <path
+              d="M263 74q13-2 20 9 4-12 18-13M321 100q10-2 16 6 3-9 12-10M239 111q6-1 10 5 4-7 12-7"
+            />
+          </g>
+        </svg>
+        <div class="subtitle">
+          <h2>Palette</h2>
+          <button class="plain" id="reset" type="button">Reset colors</button>
+        </div>
+        <div id="colors"></div>
+        <form id="save">
+          <input
+            id="message"
+            aria-label="Commit message"
+            maxlength="80"
+            placeholder="Describe this change"
+            required
+          />
+          <button class="primary" type="submit">Commit changes</button>
+        </form>
+        <p class="status" role="status" id="notice"></p>
+      </section>
+      <aside aria-labelledby="history">
+        <div class="subtitle">
+          <h2 id="history">Commit history</h2>
+          <span id="count"></span>
+        </div>
+        <div class="legend"><span>main</span><span id="alt"></span></div>
+        <div id="log"></div>
+        <div class="inspector">
+          <div class="subtitle">
+            <h3>Files at <code id="selected"></code></h3>
+            <button type="button" class="plain" id="restore">Use these colors</button>
+          </div>
+          <div id="files">
+            <button type="button">palette.json</button><button type="button">palette.css</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span>Pick a color to edit the print. Each commit saves both files together.</span>
+      <span>Local Git repository · Temporary session</span>
+    </footer>
+    <dialog id="prompt">
+      <form id="make">
+        <h2>New branch</h2>
+        <p id="from"></p>
+        <label
+          >Branch name
+          <input
+            id="branch-name"
+            required
+            maxlength="24"
+            pattern="[a-z][a-z0-9\x2d]{0,23}"
+            placeholder="morning"
+        /></label>
+        <p id="problem" role="alert"></p>
+        <div class="tools">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" type="submit">Create branch</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="source">
+      <h2></h2>
+      <pre></pre>
+      <form method="dialog"><button class="primary">Close</button></form>
+    </dialog>
+  </body>
+</html>

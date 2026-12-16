@@ -1,0 +1,43 @@
+{
+  "name": "@fi3ld-org/git",
+  "version": "0.1.0",
+  "description": "Version files from a Node.js app using local Git snapshots, branches and atomic saves without a checkout.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "files": [
+    "dist",
+    "docs/preview.png",
+    "examples"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "pnpm build && node --test tests/*.test.mjs",
+    "demo": "pnpm build && node demo/server.mjs",
+    "test:browser": "pnpm build && node tests/browser.mjs",
+    "screenshot": "pnpm build && node tests/browser.mjs --capture",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "axe-core": "^4.14.1",
+    "playwright": "1.58.2",
+    "typescript": "~5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fi3ld-org/git.git"
+  },
+  "sideEffects": false
+}
