@@ -2,41 +2,21 @@
 
 Add version history to a Node.js editor. Save several files in one commit, try a change on another branch and read an old version without touching a working directory.
 
-[Palette Studio](https://github.com/fi3ld-org/git/blob/main/demo/server.mjs) is a small example. Each dot on the right is a real Git commit. Pick one to see the colors and files saved at that point. The orange line shows where the `dusk` experiment branched off from `main`.
+[Palette Studio](https://github.com/fi3ld-org/git/blob/main/demo/server.mjs) is a small example. Each dot on the right represents a commit. Pick one to see the colors and files saved at that point. The orange line shows where the `dusk` experiment branched off from `main`.
 
-![Palette Studio showing a sunset print and five saved color palettes. The dusk branch diverges from main after the second commit.](https://raw.githubusercontent.com/fi3ld-org/git/main/docs/preview.png)
+[Try Palette Studio in your browser](https://diciminuti.github.io/#git) · The browser demo simulates Git in memory. Run it locally to work with a real Git repository.
 
-## Try it locally
+[![Palette Studio showing a sunset print and five saved color palettes. The dusk branch diverges from main after the second commit.](https://raw.githubusercontent.com/fi3ld-org/git/main/docs/preview.png)](https://diciminuti.github.io/#git)
 
-You need Node.js 22.14+, pnpm 10.24.0 and Git 2.30+ on your path. The library uses the Git executable and has no runtime npm dependencies.
+## Install
 
 ```sh
-git clone https://github.com/fi3ld-org/git.git
-cd git
-pnpm install
-pnpm demo
+pnpm add @fi3ld-org/git
 ```
 
-Open [Palette Studio](http://127.0.0.1:4179/).
-
-1. Choose **Try warm sandstone** in the history. Click **New branch** and call it `morning`.
-2. Change the sun color, describe the edit and click **Commit changes**.
-3. Open **palette.css** and **palette.json**. Both files reflect the new colors.
-4. Switch to `main`. Its palette is unchanged. Go back to `morning` to find your edit.
-
-The demo creates a temporary repository under the system temp directory. Refreshing the tab keeps your commits. Stopping the server with Ctrl+C removes the demo repository. The library itself keeps stores on disk until you remove them.
-
-Prefer a terminal? Run `pnpm build && node examples/recipe.mjs` for [a two-branch example](https://github.com/fi3ld-org/git/blob/main/examples/recipe.mjs) with a stale write.
+With npm, run `npm install @fi3ld-org/git`. Use Node.js 22.14 or newer with Git 2.30 or newer on your path.
 
 ## Use it in your app
-
-After installing dependencies in the clone, run `pnpm pack`. In a project next to `git/`, install the archive with either package manager.
-
-```sh
-pnpm add ../git/fi3ld-org-git-0.1.0.tgz
-# or
-npm install ../git/fi3ld-org-git-0.1.0.tgz
-```
 
 The package is an ES module with TypeScript declarations. TypeScript projects need the Node types. Use `pnpm add -D @types/node` if they are missing.
 
@@ -114,6 +94,41 @@ This package adapts FI3LD's local Git operations for app-owned stores. It keeps 
 - Use ordinary files up to 16 MiB each. Writes inspect the current tree. A read looks up only the requested path. Command output is limited to 32 MiB with a 30-second timeout per process. This design suits small document collections.
 - Branches use ASCII letters, digits, underscores, dots, slashes and hyphens, subject to [validation](https://github.com/fi3ld-org/git/blob/main/src/plumbing.ts). The store uses SHA-1 object IDs. There is no checkout, remote transport, merging, symlink or submodule support.
 - Commits preserve previous contents and author details. Removing a file in a later revision does not erase it from history.
+
+## Run the demo locally
+
+You need Node.js 22.14+, pnpm 10.24.0 and Git 2.30+ on your path. The library uses the Git executable and has no runtime npm dependencies.
+
+```sh
+git clone https://github.com/fi3ld-org/git.git
+cd git
+pnpm install
+pnpm demo
+```
+
+Open [Palette Studio](http://127.0.0.1:4179/).
+
+1. Choose **Try warm sandstone** in the history. Click **New branch** and call it `morning`.
+2. Change the sun color, describe the edit and click **Commit changes**.
+3. Open **palette.css** and **palette.json**. Both files reflect the new colors.
+4. Switch to `main`. Its palette is unchanged. Go back to `morning` to find your edit.
+
+The demo creates a temporary repository under the system temp directory. Refreshing the tab keeps your commits. Stopping the server with Ctrl+C removes the demo repository. The library itself keeps stores on disk until you remove them.
+
+Prefer a terminal? Run `pnpm build && node examples/recipe.mjs` for [a two-branch example](https://github.com/fi3ld-org/git/blob/main/examples/recipe.mjs) with a stale write.
+
+<details>
+<summary>Install a local build in another project</summary>
+
+After installing dependencies in the clone, run `pnpm pack`. In a project next to `git/`, install the archive with either package manager.
+
+```sh
+pnpm add ../git/fi3ld-org-git-0.1.0.tgz
+# or
+npm install ../git/fi3ld-org-git-0.1.0.tgz
+```
+
+</details>
 
 ## Verify the example
 
